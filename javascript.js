@@ -15,3 +15,26 @@ for (let i = 1; i <= mySideQty; i++) {
         myRow.appendChild(myCell);
     }
 }
+
+const myAllCells = document.querySelectorAll(".cell");
+
+myAllCells.forEach((cell) => {
+    cell.addEventListener("mouseover", (e) => {
+        setNewColor(e);
+    });
+});
+
+function setNewColor(myCell) {
+    myCell.target.style.background = getRandomColor();
+}
+
+function getRandomColor() {
+    const myChars = "0123456789ABCDEF";
+    let myColor = "#";
+
+    for(let i = 0; i <= 5; i++) {
+        myColor = myColor + myChars[Math.floor(Math.random() * 16)];
+    }
+
+    return myColor;
+}
